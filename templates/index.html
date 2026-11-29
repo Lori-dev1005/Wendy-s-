@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wendy's Homemade Mayonnaise | Fait Lakaz à Maurice</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='images/Maurice A - Vert@2x.png') }}" type="image/png">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/Maurice A - Vert@2x.png') }}" width="50" alt="Logo Wendy's Mayo">
+        </div>
+        <h1 class="Number">Wendy's Mayo</h1>
+        <nav>
+            <ul>
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#saveurs">Nou Bann Saveurs</a></li>
+                <li><a href="#commander-formulaire">Commander</a></li>
+                <li><a href="#IdeeGajaks">Idées Gajak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="accueil">
+        <div class="hero-text">
+            <span class="badge">🇲🇺 100 % Fait Lakaz • Sans Conservateurs</span>
+            <h1>La vraie mayonnaise artisanale de Maurice.</h1>
+            <p>Préparée fraîchement à la commande avec des œufs frais du pays. Onctueuse, gourmande et parfaite pour vos pains fourrés, grillades et gajak.</p>
+            <a href="#saveurs" class="btn-secondaire">Voir les pots</a>
+            <a href="#IdeeGajaks" class="btn-secondaire">Voir les Gajaks</a>
+        </div>
+        <div class="hero-image">
+            <img id="image" src="{{ url_for('static', filename='images/image_91172409.jpg') }}" width="500" alt="Pot de mayonnaise maison Wendy's">
+        </div>
+    </section>
+
+    <section class="saveurs" id="saveurs">
+        <h2>Nou Bann Saveurs Lakaz</h2>
+        <p>Choisissez votre pot préparé du jour</p>
+
+        <div class="grille-produits">
+            <div class="carte">
+                <div style="font-size: 2.5rem;">🥚</div>
+                <h3>La Classique Lakaz</h3>
+                <p>Douce, riche et ultra crémeuse. L'indispensable pour les sandwichs et salades.</p>
+                <div class="prix">Rs 250 <small>(400g)</small></div>
+                <a href="#commander-formulaire" class="btn-commander" style="display: block; text-decoration: none;">Commander ce pot</a>
+            </div>
+
+            <div class="carte piment">
+                <div style="font-size: 2.5rem;">🌶️</div>
+                <h3>La Mazavaroo / Piment</h3>
+                <p>Relevée au vrai piment mauricien. Idéale avec des frites, burgers et boulettes.</p>
+                <div class="prix">Rs 250 <small>(400g)</small></div>
+                <a href="#commander-formulaire" class="btn-commander" style="display: block; text-decoration: none;">Bientôt disponible !</a>
+            </div>
+
+            <div class="carte citron">
+                <div style="font-size: 2.5rem;">🍋</div>
+                <h3>Ail & Limon (Citron Vert)</h3>
+                <p>Une touche fraîche et parfumée, parfaite pour accompagner poissons et fruits de mer.</p>
+                <div class="prix">Rs 250 <small>(400g)</small></div>
+                <a href="#commander-formulaire" class="btn-commander" style="display: block; text-decoration: none;">Bientôt disponible !</a>
+            </div>
+        </div>
+        <h2 id="IdeeGajaks">Gajaks</h2>
+        <div class="produit-gajaks">
+            <div class="carte">
+                <div style="font-size: 2.5rem;">🍕</div>
+                <h3>Cateless</h3>
+                <p>une bouchée extraordinaire</p>
+                <div class="prix"> Rs 100 <small>(100g)</small></div>
+                <a href="#commander-formulaire" class="btn-commander" style="display: block; text-decoration: none;">Bientôt disponible !</a>
+            </div>
+            <div class="carte carte-poulet">
+                <div style="font-size: 2.5rem;">🍗</div>
+                <h3>Poulet Croustillant</h3>
+                <p>une bouchée extraordinaire</p>
+                <div class="prix"> Rs 300 <small>(6 pièces)</small></div>
+                <a href="#commander-formulaire" class="btn-commander" style="display: block; text-decoration: none;">Bientôt disponible !</a>
+            </div>
+            <div class="carte carte-gyoza">
+                <div style="font-size: 2.5rem;">🥟</div>
+                <h3>Gyoza</h3>
+                <p>une bouchée extraordinaire</p>
+                <div class="prix"> Rs 250 <small>(6 pièces)</small></div>
+                <a href="#commander-formulaire" class="btn-commander" style="display: block; text-decoration: none;">Bientôt disponible !</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="saveurs" id="commander-formulaire">
+        <h2>Passer votre commande</h2>
+        <p>Remplissez ce formulaire pour générer automatiquement votre message WhatsApp</p>
+
+        <form action="/commander" method="POST" style="max-width: 450px; margin: 2rem auto; text-align: left; background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.06);">
+            <label for="nom"><strong>Votre Nom :</strong></label>
+            <input type="text" id="nom" name="nom" placeholder="Ex: Jean-Luc" required style="width: 100%; padding: 0.7rem; margin: 0.5rem 0 1rem; border: 1px solid #ccc; border-radius: 6px;">
+
+            <label for="parfum"><strong>Produit souhaité (Pot 400g - Rs 250) :</strong></label>
+            <select id="parfum" name="parfum" style="width: 100%; padding: 0.7rem; margin: 0.5rem 0 1rem; border: 1px solid #ccc; border-radius: 6px;">
+                <option value="Classique Lakaz">La Classique Lakaz (Rs 250)</option>
+                <option value="Mazavaroo / Piment">La Mazavaroo / Piment (Rs 250)/Not avaiable</option>
+                <option value="Ail & Limon">Ail & Limon (Rs 250)/Not avaiable</option>
+                <option value="Cateless">Cateless (Rs 100)/Not avaiable</option>
+                <option value="Poulet Croustillant">Poulet Croustillant (Rs 300/ 6 pièces)/Not avaiable</option>
+                <option value="Gyoza">Gyoza (Rs 250/ 6 pièces)/Not avaiable</option>
+            </select>
+
+            <label for="quantite"><strong>Quantité :</strong></label>
+            <input type="number" id="quantite" name="quantite" value="1" min="1" max="20" required style="width: 100%; padding: 0.7rem; margin: 0.5rem 0 1rem; border: 1px solid #ccc; border-radius: 6px;">
+
+            <label for="ville"><strong>Lieu de livraison à Maurice :</strong></label>
+            <p>Coming soon ! Stay connected !</p>
+            <!-- <input type="text" id="ville" name="ville" placeholder="Ex: Curepipe, Quatre Bornes, Port-Louis..." required style="width: 100%; padding: 0.7rem; margin: 0.5rem 0 1.5rem; border: 1px solid #ccc; border-radius: 6px;"> -->
+
+            <button type="submit" class="btn-whatsapp" style="width: 100%; border: none; cursor: pointer; font-size: 1rem;">
+                💬 Envoyer ma commande sur WhatsApp
+            </button>
+        </form>
+    </section>
+
+    <footer id="contact">
+        <p><strong>Wendy's Homemade Mayonnaise</strong> — Fait avec amour à l'Île Maurice 🇲🇺</p>
+        <p>Commandes via WhatsApp (+230 5734 4195)</p>
+        <!-- <p>Livraison disponible sur toute l'île • Commandes via WhatsApp (+230 5734 4195)</p> -->
+        <div class="footernav">
+            <ul>
+                <li><a href="/histoire">L'Histoire</a></li>
+                <li><a href="/gajak">Idées Gajak</a></li>
+            </ul>
+        </div>
+    </footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wendy's Gajak</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='images/Maurice A - Vert@2x.png') }}" type="image/png">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/Maurice A - Vert@2x.png') }}" width="50" alt="Logo Wendy's Mayo">
+        </div>
+        <h1 class="Number">Wendy's Mayo</h1>
+        <nav>
+            <ul>
+                <li><a href="/">Accueil</a></li>
+                <li><a href="#saveurs">Nou Bann Saveurs</a></li>
+                <li><a href="/">Commander</a></li>
+                <li><a href="/histoire">L'Histoire</a></li>
+            </ul>
+        </nav>
+    </header>
+        <div class="produit-gajaks">
+            <div class="carte">
+                <div style="font-size: 2.5rem;">🍕</div>
+                <h3>Cateless</h3>
+                <p>une bouchée extraordinaire</p>
+                <div class="prix"> Rs 100 <small>(100g)</small></div>
+                <a href="#commander-formulaire" class="btn-commander" style="display: block; text-decoration: none;">Bientôt disponible !</a>
+            </div>
+            <div class="carte carte-poulet">
+                <div style="font-size: 2.5rem;">🍗</div>
+                <h3>Poulet Croustillant</h3>
+                <p>une bouchée extraordinaire</p>
+                <div class="prix"> Rs 300 <small>(6 pièces)</small></div>
+                <a href="#commander-formulaire" class="btn-commander" style="display: block; text-decoration: none;">Bientôt disponible !</a>
+            </div>
+            <div class="carte carte-gyoza">
+                <div style="font-size: 2.5rem;">🥟</div>
+                <h3>Gyoza</h3>
+                <p>une bouchée extraordinaire</p>
+                <div class="prix"> Rs 250 <small>(6 pièces)</small></div>
+                <a href="#commander-formulaire" class="btn-commander" style="display: block; text-decoration: none;">Bientôt disponible !</a>
+            </div>
+        </div>
+        <section class="saveurs" id="commander-formulaire">
+        <h2>Passer votre commande</h2>
+        <p>Remplissez ce formulaire pour générer automatiquement votre message WhatsApp</p>
+
+        <form action="/commander" method="POST" style="max-width: 450px; margin: 2rem auto; text-align: left; background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.06);">
+            <label for="nom"><strong>Votre Nom :</strong></label>
+            <input type="text" id="nom" name="nom" placeholder="Ex: Jean-Luc" required style="width: 100%; padding: 0.7rem; margin: 0.5rem 0 1rem; border: 1px solid #ccc; border-radius: 6px;">
+
+            <label for="parfum"><strong>Produit souhaité (Gajak de Rs 100 - Rs 300) :</strong></label>
+            <select id="parfum" name="parfum" style="width: 100%; padding: 0.7rem; margin: 0.5rem 0 1rem; border: 1px solid #ccc; border-radius: 6px;">
+                <option value="Cateless">Cateless (Rs 100)/Not avaiable</option>
+                <option value="Poulet Croustillant">Poulet Croustillant (Rs 300/ 6 pièces)/Not avaiable</option>
+                <option value="Gyoza">Gyoza (Rs 250/ 6 pièces)/Not avaiable</option>
+            </select>
+
+            <label for="quantite"><strong>Quantité :</strong></label>
+            <input type="number" id="quantite" name="quantite" value="1" min="1" max="20" required style="width: 100%; padding: 0.7rem; margin: 0.5rem 0 1rem; border: 1px solid #ccc; border-radius: 6px;">
+
+            <label for="ville"><strong>Lieu de livraison à Maurice :</strong></label>
+            <p>Coming soon ! Stay connected !</p>
+            <!-- <input type="text" id="ville" name="ville" placeholder="Ex: Curepipe, Quatre Bornes, Port-Louis..." required style="width: 100%; padding: 0.7rem; margin: 0.5rem 0 1.5rem; border: 1px solid #ccc; border-radius: 6px;"> -->
+
+            <button type="submit" class="btn-whatsapp" style="width: 100%; border: none; cursor: pointer; font-size: 1rem;">
+                💬 Envoyer ma commande sur WhatsApp
+            </button>
+        </form>
+    </section>
+</body>
+</html>
