@@ -1,4 +1,7 @@
 /* Palette de couleurs mauricienne : Crème, Vert Cotomili, Rouge Piment */
+        *, *::before, *::after {
+  box-sizing: border-box;
+}
         :root {
             --creme: #FFFDF5;
             --jaune-mayo: #F4C430;
@@ -31,7 +34,16 @@
             position: sticky;
             top: 0;
         }
-
+        @media (max-width: 768px) {
+                 header {
+                           flex-direction: column;
+                            text-align: center;
+                        }
+                  nav ul {
+                             justify-content: center;
+                              font-size: 0.9rem;
+                         }
+        }
         /* .logo {
             font-size: 1.4rem;
             font-weight: bold;
@@ -55,6 +67,8 @@
         }
         h1 {
             text-align: center;
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            line-height: 1.2;
             color: var(--vert-cotomili);
         }
         nav ul {
@@ -112,6 +126,12 @@
             justify-content: space-between;
             padding: 4rem 5%;
             background: linear-gradient(135deg, #FFF9DB 0%, #FFFDF5 100%);
+        }
+        @media (max-width: 768px) {
+                    .hero {
+                            grid-template-columns: 1fr; /* 1 seule colonne sur mobile/tablette */
+                            text-align: center;
+                        }
         }
 
         .hero-text {
