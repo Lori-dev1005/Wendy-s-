@@ -1,300 +1,341 @@
 /* Palette de couleurs mauricienne : Crème, Vert Cotomili, Rouge Piment */
-        *, *::before, *::after {
-  box-sizing: border-box;
+:root {
+    --creme: #FFFDF5;
+    --jaune-mayo: #F4C430;
+    --vert-cotomili: #2E6F40;
+    --rouge-piment: #D9381E;
+    --texte-fonce: #2B2B2B;
 }
-        :root {
-            --creme: #FFFDF5;
-            --jaune-mayo: #F4C430;
-            --vert-cotomili: #2E6F40;
-            --rouge-piment: #D9381E;
-            --texte-fonce: #2B2B2B;
-        }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        body {
-            background-color: var(--creme);
-            color: var(--texte-fonce);
-            line-height: 1.6;
-        }
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: var(--creme);
+    color: var(--texte-fonce);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
 
-        /* Barre de navigation */
-        header {
-            background-color: #ffffff;
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 0;
-        }
-        @media (max-width: 768px) {
-                 header {
-                           flex-direction: column;
-                            text-align: center;
-                        }
-                  nav ul {
-                             justify-content: center;
-                              font-size: 0.9rem;
-                         }
-        }
-        /* .logo {
-            font-size: 1.4rem;
-            font-weight: bold;
-            color: var(--vert-cotomili);
-        } */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
 
-        h2 {
-            font-size: 1.4rem;
-            font-weight: bold;
-            color: var(--vert-cotomili);
-        }
-        .Number {
-            margin-right: 90px;
-            font-size: 1.4 rem;
-            font-weight: bold;
-            color: var(--vert-cotomili);
-        }
-        #image {
-            margin-top: 0;
-            padding: 0px;
-        }
-        h1 {
-            text-align: center;
-            font-size: clamp(1.8rem, 5vw, 3.5rem);
-            line-height: 1.2;
-            color: var(--vert-cotomili);
-        }
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 1.5rem;
-        }
+/* Barre de navigation */
+header {
+    background-color: #ffffff;
+    padding: 1rem 5%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
 
-        nav a {
-            text-decoration: none;
-            color: var(--texte-fonce);
-            font-weight: 500;
-        }
+h1 {
+    text-align: center;
+    font-size: clamp(1.75rem, 4.5vw, 3.2rem);
+    line-height: 1.2;
+    color: var(--vert-cotomili);
+}
 
-        nav a:hover {
-            color: var(--rouge-piment);
-        }
+h2 {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--vert-cotomili);
+}
 
-        /* Section Histoire */
+.Number {
+    margin-right: 90px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--vert-cotomili);
+}
 
-        .story {
-            margin: 20px;
-            padding: 30px;
-            background-color: antiquewhite;
-            border: 1px solid #25D366;
-            border-radius: 10px;
-        }
+#image {
+    margin-top: 0;
+    padding: 0;
+}
 
-        p {
-            color: #2B2B2B;
-        }
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
 
-        h3 {
-            margin: 0;
-            padding: 20px;
-            text-align: center;
-            color: var(--vert-cotomili);
-        }
-        .button2{
-            display: flex;
-            justify-content: center;
+nav a {
+    text-decoration: none;
+    color: var(--texte-fonce);
+    font-weight: 500;
+}
 
-        }
-        .retour a {
-            display: flex;
-            justify-content: center;
-            color: #25D366;
-            text-decoration: none;
-        }
-        /* Section principale (Hero) */
-        .hero {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            padding: 4rem 5%;
-            background: linear-gradient(135deg, #FFF9DB 0%, #FFFDF5 100%);
-        }
-        @media (max-width: 768px) {
-                    .hero {
-                            grid-template-columns: 1fr; /* 1 seule colonne sur mobile/tablette */
-                            text-align: center;
-                        }
-        }
+nav a:hover {
+    color: var(--rouge-piment);
+}
 
-        .hero-text {
-            flex: 1;
-            min-width: 300px;
-            padding-right: 2rem;
-        }
+/* Section Histoire */
+.story {
+    margin: 20px;
+    padding: 30px;
+    background-color: antiquewhite;
+    border: 1px solid #25D366;
+    border-radius: 10px;
+}
 
-        .badge {
-            background-color: var(--vert-cotomili);
-            color: white;
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            display: inline-block;
-            margin-bottom: 1rem;
-        }
+p {
+    color: #2B2B2B;
+}
 
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: var(--texte-fonce);
-        }
+h3 {
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+    color: var(--vert-cotomili);
+}
 
-        .hero p {
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            color: #555;
-        }
+.button2 {
+    display: flex;
+    justify-content: center;
+}
 
-        .btn-whatsapp {
-            background-color: #25D366;
-            color: white;
-            padding: 0.9rem 1.5rem;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            display: inline-block;
-            margin-right: 1rem;
-        }
+.retour a {
+    display: flex;
+    justify-content: center;
+    color: #25D366;
+    text-decoration: none;
+}
 
-        .btn-secondaire {
-            border: 2px solid var(--vert-cotomili);
-            color: var(--vert-cotomili);
-            padding: 0.8rem 1.4rem;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            display: inline-block;
-        }
+/* Section principale (Hero) */
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 3rem 5%;
+    background: linear-gradient(135deg, #FFF9DB 0%, #FFFDF5 100%);
+}
 
-        .hero-image {
-            flex: 1;
-            min-width: 280px;
-            text-align: center;
-            background-color: var(--jaune-mayo);
-            padding: 3rem;
-            border-radius: 20px;
-            color: white;
-            font-weight: bold;
-            font-size: 1.2rem;
-            margin-top: 1.5rem;
-        }
+.hero-text {
+    flex: 1 1 300px;
+    min-width: 0;
+}
 
-        /* Section Nos Saveurs */
-        .saveurs {
-            padding: 4rem 5%;
-            text-align: center;
-        }
+.badge {
+    background-color: var(--vert-cotomili);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
 
-        .saveurs h2 {
-            font-size: 2rem;
-            color: var(--vert-cotomili);
-            margin-bottom: 0.5rem;
-        }
+.hero h1 {
+    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    margin-bottom: 1rem;
+    color: var(--texte-fonce);
+    text-align: left;
+}
 
-        .grille-produits {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 2.5rem;
-        }
+.hero p {
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+    color: #555;
+}
 
-        .carte {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-            border-top: 5px solid var(--jaune-mayo);
-        }
+.btn-whatsapp {
+    background-color: #25D366;
+    color: white;
+    padding: 0.9rem 1.5rem;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    display: inline-block;
+}
 
-        .carte.piment {
-            border-top-color: var(--rouge-piment);
-        }
+.btn-secondaire {
+    border: 2px solid var(--vert-cotomili);
+    color: var(--vert-cotomili);
+    padding: 0.8rem 1.4rem;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    display: inline-block;
+}
 
-        .carte.citron {
-            border-top-color: var(--vert-cotomili);
-        }
+.hero-image {
+    flex: 1 1 280px;
+    min-width: 0;
+    text-align: center;
+    background-color: var(--jaune-mayo);
+    padding: 1.5rem;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
 
-        .carte h3 {
-            margin: 1rem 0 0.5rem;
-        }
+.hero-image img {
+    width: 100%;
+    border-radius: 14px;
+}
 
-        .prix {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: var(--vert-cotomili);
-            margin: 1rem 0;
-        }
-        /* section gajaks */
-        .produit-gajaks {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 2.5rem;
-        }
-        /* .Cateless {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-            border-top: 5px solid var(--jaune-mayo);
-        } */
+/* Section Nos Saveurs & Gajaks */
+.saveurs {
+    padding: 4rem 5%;
+    text-align: center;
+}
 
-        .carte-poulet {
-            border-top-color: var(--rouge-piment);
-        }
-        .carte-gyoza {
-            border-top-color: var(--vert-cotomili);
-        }
+.saveurs h2 {
+    font-size: 2rem;
+    color: var(--vert-cotomili);
+    margin-bottom: 0.5rem;
+}
 
-        .btn-commander {
-            background-color: var(--rouge-piment);
-            color: white;
-            border: none;
-            padding: 0.7rem 1.5rem;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-            width: 100%;
-        }
-        .btn-commander:hover {
-            transform: scale(1.1);
-            opacity: 1;
-        }
+.grille-produits,
+.produit-gajaks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    margin-top: 2.5rem;
+}
 
-        /* Pied de page */
-        footer {
-            background-color: var(--vert-cotomili);
-            color: white;
-            text-align: center;
-            padding: 2rem 5%;
-            margin-top: 3rem;
-        }
+.carte {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    border-top: 5px solid var(--jaune-mayo);
+}
 
-        .footernav ul {
-            list-style: none;
-            display: flex;
-            gap: 50px;
-        }
+.carte.piment {
+    border-top-color: var(--rouge-piment);
+}
 
-        .footernav a {
-            text-decoration: none;
-            color: white;
-        }
+.carte.citron {
+    border-top-color: var(--vert-cotomili);
+}
 
+.carte h3 {
+    margin: 1rem 0 0.5rem;
+}
+
+.prix {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--vert-cotomili);
+    margin: 1rem 0;
+}
+
+.carte-poulet {
+    border-top-color: var(--rouge-piment);
+}
+
+.carte-gyoza {
+    border-top-color: var(--vert-cotomili);
+}
+
+.btn-commander {
+    background-color: var(--rouge-piment);
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: transform 0.2s ease;
+}
+
+.btn-commander:hover {
+    transform: scale(1.03);
+}
+
+/* Pied de page */
+footer {
+    background-color: var(--vert-cotomili);
+    color: white;
+    text-align: center;
+    padding: 2rem 5%;
+    margin-top: 3rem;
+}
+
+.footernav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.footernav a {
+    text-decoration: none;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 0.75rem 1.2rem;
+        font-size: 0.9rem;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 2.5rem 5%;
+    }
+
+    .hero-text {
+        flex: none;
+        width: 100%;
+    }
+
+    .hero h1 {
+        text-align: center;
+        font-size: clamp(1.6rem, 6vw, 2.2rem);
+    }
+
+    .hero-image {
+        flex: none;
+        width: 100%;
+        padding: 1rem;
+    }
+
+    .btn-whatsapp,
+    .btn-secondaire {
+        display: block;
+        width: 100%;
+        margin: 0.5rem 0;
+        text-align: center;
+    }
+
+    .Number {
+        margin-right: 0;
+    }
+
+    .story {
+        margin: 1rem;
+        padding: 1.25rem;
+    }
+}
