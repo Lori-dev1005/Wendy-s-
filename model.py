@@ -37,14 +37,15 @@ class Product:
         return {
             "id": self.product_id,
             "name": self.name,
-            "price_rs": self._price_rs,
+            "price_rs": self.price,  # Changed from self._price_rs to self.price
             "unit": self.unit,
+            "emoji": self.emoji,
+            "description": self.description,
             "available": self.is_available,
             "stock": self._stock,
             "status_label": self.status_label,
-            "emoji": self.emoji,
-            "description": self.description
         }
+
 
     @property
     def price(self):
