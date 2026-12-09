@@ -2,13 +2,14 @@ class Product:
     def __init__(self, product_id: str, name: str, price_rs: int, unit: str, emoji: str = "🫙", description: str = "", available: bool = False, stock: int = 0):
         self.product_id = product_id
         self.name = name
-        self.__price_rs = price_rs
+        self._price_rs = price_rs   
         self.unit = unit
         self.emoji = emoji
         self.description = description
         self._available = False
         self._stock = 0
         self.set_availability(available=available, stock=stock)
+
 
     def __str__(self):
         return f"Product({self.product_id}, {self.name}, {self.__price_rs} Rs/{self.unit}, Available: {self.is_available}, Stock: {self._stock})"
@@ -52,10 +53,11 @@ class Product:
         return self._price_rs
 
     @price.setter
-    def price(self, new__price_rs: int):
-        if new__price_rs < 0:
+    def price(self, new_price_rs: int):
+        if new_price_rs < 0:
             raise ValueError("Le prix ne peut pas être négatif.")
-        self._price_rs = new__price_rs
+        self._price_rs = new_price_rs
+
 
 class ShoppingCart:
     def __init__(self, items: dict = None):
