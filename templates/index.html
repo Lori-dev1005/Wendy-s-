@@ -121,7 +121,7 @@
                     <span>Rs {{ cart_total }}</span>
                 </div>
             {% else %}
-                <p style="color: #777;">Votre panier est vide. Ajoutez un pot ci-dessus !</p>
+                <p style="color: #777;">Votre panier est vide. Ajoutez votre produit ci-dessus !</p>
             {% endif %}
 
             <form action="{{ url_for('commander') }}" method="POST" style="margin-top: 1.5rem; text-align: left;">
