@@ -42,86 +42,104 @@
         <p>Choisissez votre pot préparé du jour</p>
 
         <div class="grille-produits">
-            <div class="carte">
-                <div style="font-size: 2.5rem;">🥚</div>
-                <h3>La Classique Lakaz</h3>
-                <p>Douce, riche et ultra crémeuse. L'indispensable pour les sandwichs et salades.</p>
-                <div class="prix">Rs 250 <small>(400g)</small></div>
-                <a href="#commander-formulaire" class="btn-commander" style="display: block; text-decoration: none;">Commander ce pot</a>
-            </div>
+            {% for product in products if product.product_id.startswith('mayo_') %}
+            <div class="carte {% if product.product_id == 'mayo_piment' %}piment{% elif product.product_id == 'mayo_citron' %}citron{% endif %}">
+                <div style="font-size: 2.5rem;">{{ product.emoji }}</div>
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description }}</p>
+                <div class="prix">Rs {{ product.price }} <small>({{ product.unit }})</small></div>
 
-            <div class="carte piment">
-                <div style="font-size: 2.5rem;">🌶️</div>
-                <h3>La Mazavaroo / Piment</h3>
-                <p>Relevée au vrai piment mauricien. Idéale avec des frites, burgers et boulettes.</p>
-                <div class="prix">Rs 250 <small>(400g)</small></div>
-                <a href="#commander-formulaire" class="btn-commander" style="display: block; text-decoration: none;">Bientôt disponible !</a>
+                {% if product.is_available %}
+                    <form action="{{ url_for('add_to_cart', product_id=product.product_id) }}" method="POST">
+                        <button type="submit" class="btn-commander" style="width: 100%; border: none; cursor: pointer;">
+                            + {{ product.status_label }} ({{ product._stock }} dispo)
+                        </button>
+                    </form>
+                {% else %}
+                    <button type="button" class="btn-commander" disabled style="width: 100%; opacity: 0.6; cursor: not-allowed;">
+                        {{ product.status_label }}
+                    </button>
+                {% endif %}
             </div>
-
-            <div class="carte citron">
-                <div style="font-size: 2.5rem;">🍋</div>
-                <h3>Ail & Limon (Citron Vert)</h3>
-                <p>Une touche fraîche et parfumée, parfaite pour accompagner poissons et fruits de mer.</p>
-                <div class="prix">Rs 250 <small>(400g)</small></div>
-                <a href="#commander-formulaire" class="btn-commander" style="display: block; text-decoration: none;">Bientôt disponible !</a>
-            </div>
+            {% endfor %}
         </div>
+
         <h2 id="IdeeGajaks">Gajaks</h2>
         <div class="produit-gajaks">
-            <div class="carte">
-                <div style="font-size: 2.5rem;">🍕</div>
-                <h3>Cateless</h3>
-                <p>une bouchée extraordinaire</p>
-                <div class="prix"> Rs 100 <small>(100g)</small></div>
-                <a href="#commander-formulaire" class="btn-commander" style="display: block; text-decoration: none;">Bientôt disponible !</a>
+            {% for product in products if product.product_id.startswith('gajak_') %}
+            <div class="carte {% if product.product_id == 'gajak_poulet' %}carte-poulet{% elif product.product_id == 'gajak_gyoza' %}carte-gyoza{% endif %}">
+                <div style="font-size: 2.5rem;">{{ product.emoji }}</div>
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description }}</p>
+                <div class="prix">Rs {{ product.price }} <small>({{ product.unit }})</small></div>
+
+                {% if product.is_available %}
+                    <form action="{{ url_for('add_to_cart', product_id=product.product_id) }}" method="POST">
+                        <button type="submit" class="btn-commander" style="width: 100%; border: none; cursor: pointer;">
+                            + {{ product.status_label }} ({{ product._stock }} dispo)
+                        </button>
+                    </form>
+                {% else %}
+                    <button type="button" class="btn-commander" disabled style="width: 100%; opacity: 0.6; cursor: not-allowed;">
+                        {{ product.status_label }}
+                    </button>
+                {% endif %}
             </div>
-            <div class="carte carte-poulet">
-                <div style="font-size: 2.5rem;">🍗</div>
-                <h3>Poulet Croustillant</h3>
-                <p>une bouchée extraordinaire</p>
-                <div class="prix"> Rs 300 <small>(6 pièces)</small></div>
-                <a href="#commander-formulaire" class="btn-commander" style="display: block; text-decoration: none;">Bientôt disponible !</a>
-            </div>
-            <div class="carte carte-gyoza">
-                <div style="font-size: 2.5rem;">🥟</div>
-                <h3>Gyoza</h3>
-                <p>une bouchée extraordinaire</p>
-                <div class="prix"> Rs 250 <small>(6 pièces)</small></div>
-                <a href="#commander-formulaire" class="btn-commander" style="display: block; text-decoration: none;">Bientôt disponible !</a>
-            </div>
+            {% endfor %}
         </div>
     </section>
 
-    <section class="saveurs" id="commander-formulaire">
-        <h2>Passer votre commande</h2>
-        <p>Remplissez ce formulaire pour générer automatiquement votre message WhatsApp</p>
 
-        <form action="/commander" method="POST" style="max-width: 450px; margin: 2rem auto; text-align: left; background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.06);">
-            <label for="nom"><strong>Votre Nom :</strong></label>
-            <input type="text" id="nom" name="nom" placeholder="Ex: Jean-Luc" required style="width: 100%; padding: 0.7rem; margin: 0.5rem 0 1rem; border: 1px solid #ccc; border-radius: 6px;">
+        <section class="saveurs" id="commander-formulaire">
+        <h2>Votre Panier & Commande</h2>
+        <p>Vérifiez vos articles avant d'envoyer votre commande sur WhatsApp</p>
 
-            <label for="parfum"><strong>Produit souhaité (Pot 400g - Rs 250) :</strong></label>
-            <select id="parfum" name="parfum" style="width: 100%; padding: 0.7rem; margin: 0.5rem 0 1rem; border: 1px solid #ccc; border-radius: 6px;">
-                <option value="Classique Lakaz">La Classique Lakaz (Rs 250)</option>
-                <option value="Mazavaroo / Piment">La Mazavaroo / Piment (Rs 250)/Not available</option>
-                <option value="Ail & Limon">Ail & Limon (Rs 250)/Not available</option>
-                <option value="Cateless">Cateless (Rs 100)/Not available</option>
-                <option value="Poulet Croustillant">Poulet Croustillant (Rs 300/ 6 pièces)/Not available</option>
-                <option value="Gyoza">Gyoza (Rs 250/ 6 pièces)/Not available</option>
-            </select>
+        <div style="max-width: 450px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.06);">
+            <h3 style="margin-top: 0;">Votre Panier</h3>
 
-            <label for="quantite"><strong>Quantité :</strong></label>
-            <input type="number" id="quantite" name="quantite" value="1" min="1" max="20" required style="width: 100%; padding: 0.7rem; margin: 0.5rem 0 1rem; border: 1px solid #ccc; border-radius: 6px;">
+            {% if cart_items %}
+                {% for item in cart_items %}
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid #eee; text-align: left;">
+                    <div>
+                        <strong>{{ item.product.name }}</strong><br>
+                        <small style="color: #666;">{{ item.quantity }} x Rs {{ item.product.price_rs }} = <strong>Rs {{ item.subtotal }}</strong></small>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                        <form action="{{ url_for('remove_from_cart', product_id=item.product.id) }}" method="POST" style="margin: 0;">
+                            <button type="submit" style="padding: 2px 8px; cursor: pointer; border: 1px solid #ccc; border-radius: 4px; background: #f9f9f9;">-</button>
+                        </form>
+                        <span><strong>{{ item.quantity }}</strong></span>
+                        <form action="{{ url_for('add_to_cart', product_id=item.product.id) }}" method="POST" style="margin: 0;">
+                            <button type="submit" style="padding: 2px 8px; cursor: pointer; border: 1px solid #ccc; border-radius: 4px; background: #f9f9f9;">+</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
 
-            <label for="ville"><strong>Lieu de livraison à Maurice :</strong></label>
-            <p>Coming soon ! Stay connected !</p>
-            <!-- <input type="text" id="ville" name="ville" placeholder="Ex: Curepipe, Quatre Bornes, Port-Louis..." required style="width: 100%; padding: 0.7rem; margin: 0.5rem 0 1.5rem; border: 1px solid #ccc; border-radius: 6px;"> -->
+                <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; margin-top: 1rem; padding-top: 0.5rem;">
+                    <span>Total estimé :</span>
+                    <span>Rs {{ cart_total }}</span>
+                </div>
+            {% else %}
+                <p style="color: #777;">Votre panier est vide. Ajoutez un pot ci-dessus !</p>
+            {% endif %}
 
-            <button type="submit" class="btn-whatsapp" style="width: 100%; border: none; cursor: pointer; font-size: 1rem;">
-                💬 Envoyer ma commande sur WhatsApp
-            </button>
-        </form>
+            <form action="{{ url_for('commander') }}" method="POST" style="margin-top: 1.5rem; text-align: left;">
+                <label for="nom"><strong>Votre Nom :</strong></label>
+                <input type="text" id="nom" name="nom" placeholder="Ex: Jean-Luc" required style="width: 100%; padding: 0.7rem; margin: 0.5rem 0 1rem; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+
+                <button type="submit" class="btn-whatsapp" style="width: 100%; border: none; cursor: pointer; font-size: 1rem;" {% if not cart_items %}disabled style="width: 100%; border: none; opacity: 0.5; cursor: not-allowed; font-size: 1rem;"{% endif %}>
+                    💬 Envoyer ma commande sur WhatsApp
+                </button>
+            </form>
+        </div>
     </section>
+
+
+   
+    <a href="#commander-formulaire" id="floating-cart" style="position: fixed; bottom: 20px; right: 20px; background: #2e7d32; color: white; padding: 12px 20px; border-radius: 50px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 1000; display: none;">
+        🛒 Panier (<span id="floating-count">0</span>) • <span id="floating-total">Rs 0</span>
+    </a>
 
     <footer id="contact">
         <p><strong>Wendy's Homemade Mayonnaise</strong> — Fait avec amour à l'Île Maurice 🇲🇺</p>
