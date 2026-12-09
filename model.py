@@ -37,7 +37,7 @@ class Product:
         return {
             "id": self.product_id,
             "name": self.name,
-            "price_rs": self.price,  # Changed from self._price_rs to self.price
+            "price_rs": self.price,  
             "unit": self.unit,
             "emoji": self.emoji,
             "description": self.description,
