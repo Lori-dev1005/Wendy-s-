@@ -9,7 +9,7 @@ NUMERO_WHATSAPP = "23057344195"
 
 CATALOG = {
     "mayo_classique": Product("mayo_classique", "La Classique Lakaz", 250, "400g", "🥚", "Douce, riche et ultra crémeuse. L'indispensable pour les sandwichs et salades.", available=True, stock=15),
-    "mayo_piment": Product("mayo_piment", "La Mazavaroo / Piment", 275, "400g", "🌶️", "Relevée au vrai piment mauricien. Idéale avec des frites, burgers et boulettes.", available=True, stock=0),
+    "mayo_piment": Product("mayo_piment", "La Mazavaroo / Piment", 275, "400g", "🌶️", "Relevée au vrai piment mauricien. Idéale avec des frites, burgers et boulettes.", available=True, stock=5),
     "mayo_citron": Product("mayo_citron", "Ail & Limon (Citron Vert)", 200, "400g", "🍋", "Une touche fraîche et parfumée, parfaite pour accompagner poissons et fruits de mer.", available=False, stock=0),
     "gajak_cateless": Product("gajak_cateless", "Cateless", 100, "100g", "🍕", "Une bouchée extraordinaire", available=True, stock=10),
     "gajak_poulet": Product("gajak_poulet", "Poulet Croustillant", 300, "6 pièces", "🍗", "Une bouchée extraordinaire", available=True, stock=10),
